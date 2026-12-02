@@ -21,3 +21,7 @@ Or via Docker:
 `docker build -t reops-event-proxy .`
 
 `docker run --network host -e SPRING_PROFILES_ACTIVE=local reops-event-proxy`
+
+## Deploy to test
+
+Run **Deploy Test (Manual)** from `main` and enter a branch name from this repository. To test a PR, enter its source branch. The image is built from that branch; Kafka and app manifests come from `main`. Create the `reops-event-proxy-test` secret before the first deploy.
