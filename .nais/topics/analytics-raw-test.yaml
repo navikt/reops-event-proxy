@@ -1,7 +1,7 @@
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-raw
+  name: analytics-raw-test
   namespace: team-researchops
   labels:
     team: team-researchops
@@ -28,7 +28,7 @@ spec:
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-raw-retry
+  name: analytics-raw-test-retry
   namespace: team-researchops
   labels:
     team: team-researchops
@@ -52,7 +52,7 @@ spec:
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-raw-dlt
+  name: analytics-raw-test-dlt
   namespace: team-researchops
   labels:
     team: team-researchops

@@ -1,7 +1,7 @@
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-enriched
+  name: analytics-enriched-test
   namespace: team-researchops
   labels:
     team: team-researchops
@@ -28,7 +28,7 @@ spec:
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-bigquery-dlt
+  name: analytics-bigquery-dlt-test
   namespace: team-researchops
   labels:
     team: team-researchops

@@ -1,7 +1,7 @@
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-clean
+  name: analytics-clean-test
   namespace: team-researchops
   labels:
     team: team-researchops
@@ -28,7 +28,7 @@ spec:
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-clean-retry
+  name: analytics-clean-test-retry
   namespace: team-researchops
   labels:
     team: team-researchops
@@ -52,7 +52,7 @@ spec:
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-  name: analytics-test-clean-dlt
+  name: analytics-clean-test-dlt
   namespace: team-researchops
   labels:
     team: team-researchops

@@ -105,55 +105,55 @@ spec:
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-raw",
+              "name": "team-researchops.analytics-raw-test",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-raw-retry",
+              "name": "team-researchops.analytics-raw-test-retry",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-raw-dlt",
+              "name": "team-researchops.analytics-raw-test-dlt",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-clean",
+              "name": "team-researchops.analytics-clean-test",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-clean-retry",
+              "name": "team-researchops.analytics-clean-test-retry",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-clean-dlt",
+              "name": "team-researchops.analytics-clean-test-dlt",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-enriched",
+              "name": "team-researchops.analytics-enriched-test",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-bigquery-dlt",
+              "name": "team-researchops.analytics-bigquery-dlt-test",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
             },
             {
-              "name": "team-researchops.analytics-test-website",
+              "name": "team-researchops.analytics-website-test",
               "location": "AIVEN",
               "keyDeserializerType": "STRING",
               "valueDeserializerType": "STRING"
