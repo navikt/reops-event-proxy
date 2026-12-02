@@ -47,22 +47,22 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
-      - name: Deploy analytics-test-raw to dev-gcp
+      - name: Deploy analytics-raw-test to dev-gcp
         uses: nais/deploy/actions/deploy@v2
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/topics/analytics-raw-test.yaml
-      - name: Deploy analytics-test-clean to dev-gcp
+      - name: Deploy analytics-clean-test to dev-gcp
         uses: nais/deploy/actions/deploy@v2
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/topics/analytics-clean-test.yaml
-      - name: Deploy analytics-test-enriched to dev-gcp
+      - name: Deploy analytics-enriched-test to dev-gcp
         uses: nais/deploy/actions/deploy@v2
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/topics/analytics-enriched-test.yaml
-      - name: Deploy analytics-test-website to dev-gcp
+      - name: Deploy analytics-website-test to dev-gcp
         uses: nais/deploy/actions/deploy@v2
         env:
           CLUSTER: dev-gcp
