@@ -1,0 +1,119 @@
+name: 'Deploy topics and alerts'
+
+# Topics and alerts deploy on their own when their manifests change: to dev-gcp (dev and test topics)
+# and then prod-gcp. Add any new manifests to the steps below.
+# Nais only creates or updates resources, so removing a manifest does not delete the topic or alert.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.nais/topics/**'
+      - '.nais/alerts/**'
+      - '.github/workflows/deploy-topics-and-alerts.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-topics-and-alerts
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  dev:
+    name: 'Deploy to dev-gcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: dev-gcp
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 'Deploy topic analytics-raw-dev'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-raw-dev.yaml
+      - name: 'Deploy topic analytics-clean-dev'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-clean-dev.yaml
+      - name: 'Deploy topic analytics-enriched-dev'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-enriched-dev.yaml
+      - name: 'Deploy topic analytics-website-dev'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-website-dev.yaml
+      - name: 'Deploy topic analytics-raw-test'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-raw-test.yaml
+      - name: 'Deploy topic analytics-clean-test'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-clean-test.yaml
+      - name: 'Deploy topic analytics-enriched-test'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-enriched-test.yaml
+      - name: 'Deploy topic analytics-website-test'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/topics/analytics-website-test.yaml
+      - name: 'Deploy alert total-request-fails'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: dev-gcp
+          RESOURCE: .nais/alerts/total-request-fails.yaml
+
+  prod:
+    name: 'Deploy to prod-gcp'
+    needs: dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: prod-gcp
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 'Deploy topic analytics-raw-prod'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: prod-gcp
+          RESOURCE: .nais/topics/analytics-raw-prod.yaml
+      - name: 'Deploy topic analytics-clean-prod'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: prod-gcp
+          RESOURCE: .nais/topics/analytics-clean-prod.yaml
+      - name: 'Deploy topic analytics-enriched-prod'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: prod-gcp
+          RESOURCE: .nais/topics/analytics-enriched-prod.yaml
+      - name: 'Deploy topic analytics-website-prod'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: prod-gcp
+          RESOURCE: .nais/topics/analytics-website-prod.yaml
+      - name: 'Deploy alert total-request-fails'
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
+        env:
+          CLUSTER: prod-gcp
+          RESOURCE: .nais/alerts/total-request-fails.yaml

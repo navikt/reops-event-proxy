@@ -1,16 +1,19 @@
-name: "Deploy kafka-manager"
-run-name: "Deploy kafka-manager (latest upstream release)"
+name: 'Deploy kafka-manager'
+run-name: 'Deploy kafka-manager (latest upstream release)'
 
+# Deploys the newest navikt/kafka-manager release to dev-gcp and then prod-gcp, daily and when its manifests change.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: '0 5 * * *'
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - '.nais/ui/**'
       - '.github/workflows/deploy-kafka-manager.yaml'
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-kafka-manager
@@ -18,10 +21,9 @@ concurrency:
 
 jobs:
   resolve:
-    name: "resolve latest image tag"
+    name: 'Resolve latest image tag'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 5
     outputs:
       tag: ${{ steps.latest.outputs.tag }}
     steps:
@@ -36,32 +38,38 @@ jobs:
           echo "Deploying kafka-manager:$tag"
 
   deploy-dev:
-    needs: [resolve]
+    name: 'Deploy to dev-gcp'
+    needs: resolve
     runs-on: ubuntu-latest
-    environment: dev
+    timeout-minutes: 15
+    environment: dev-gcp
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - name: Deploy kafka-manager to Dev
-        uses: nais/deploy/actions/deploy@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/ui/kafka-manager-dev.yaml
           VAR: tag=${{ needs.resolve.outputs.tag }}
 
   deploy-prod:
+    name: 'Deploy to prod-gcp'
     needs: [resolve, deploy-dev]
     runs-on: ubuntu-latest
-    environment: prod
+    timeout-minutes: 15
+    environment: prod-gcp
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - name: Deploy kafka-manager to Prod
-        uses: nais/deploy/actions/deploy@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
         env:
           CLUSTER: prod-gcp
           RESOURCE: .nais/ui/kafka-manager-prod.yaml
