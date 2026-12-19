@@ -37,6 +37,23 @@ Or via Docker:
 
 `docker run --network host -e SPRING_PROFILES_ACTIVE=local reops-event-proxy`
 
-## Deploy to test
+## Deployments
 
-Run **Deploy Test (Manual)** from `main` and enter a branch name from this repository. To test a PR, enter its source branch. The image is built from that branch; Kafka and app manifests come from `main`. Create the `reops-event-proxy-test` secret before the first deploy.
+The app workflows call shared workflows in [navikt/reops-workflows](https://github.com/navikt/reops-workflows).
+
+| Workflow | Trigger | Behaviour |
+|---|---|---|
+| `CI` | Pull requests | Build and test. |
+| `Release` | Push to `main` | CI, build the image once, deploy it to dev and then prod, and tag the commit as `release-*` with the image reference as tag message. |
+| `Refresh` | Daily at 03:57 UTC, or manually | Rebuild the newest `release-*` tag with fresh base images and no build cache, and deploy it to dev and then prod. Creates no tag. Does nothing until the first release. |
+| `Roll back` | Manually, with a `release-*` tag | Deploy the image recorded in the tag to dev and prod, and create a new release tag so refresh keeps the rolled-back code. |
+| `Deploy to test` | Manually, choose the branch in "Use workflow from" | CI, build and deploy to the test app (`reops-event-proxy-test`). |
+| `Deploy topics and alerts` | Push to `main` that changes `.nais/topics` or `.nais/alerts`, or manually | Deploy dev and test topics and alerts to dev-gcp, and then prod topics and alerts to prod-gcp. |
+| `Deploy kafka-manager` | Daily at 05:00 UTC, push to `main` that changes `.nais/ui`, or manually | Deploy the newest `navikt/kafka-manager` release to dev and then prod. |
+
+Dev and prod only get code from `main`. Release, refresh and rollback share one
+concurrency group, so they run one at a time in order and are never cancelled.
+A rollback lasts until the next merge to `main`, so revert the change in `main` as well.
+
+Create the `reops-event-proxy-test` secret before the first deploy to test. Test
+topics come from `main`, so merge new topics before deploying a branch that uses them.
